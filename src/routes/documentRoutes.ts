@@ -1,14 +1,20 @@
-import express, { Request, Response } from 'express';
-import { getAllDocuments, getDocumentById } from '../controllers/documentController';
+import { Router } from 'express';
+import {
+  getAllDocuments,
+  getDocumentById,
+  uploadDocuments
+} from '../controllers/documentController';
+import uploadMiddleware from '../middlewares/uploadMiddleware';
 
-const router = express.Router();
+const router = Router();
 
-router.get('/documents', (req: Request, res: Response) => {
-  getAllDocuments(req, res);
-});
+// 📄 Fetch all documents
+router.get('/documents', getAllDocuments);
 
-router.get('/documents/:id', (req: Request, res: Response) => {
-  getDocumentById(req, res);
-});
+// 📄 Fetch document by ID
+router.get('/documents/:id', getDocumentById);
+
+// 📤 Upload ZIP (CSV + PDFs)
+router.post('/documents/upload', uploadMiddleware, uploadDocuments);
 
 export default router;
