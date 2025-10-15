@@ -12,4 +12,5 @@ app.listen(PORT, () => {
   console.log(`📊 Database: ${process.env.DB_NAME}`);
   console.log(`📍 Test URL: http://localhost:${PORT}/`);
   console.log(`📍 API URL: http://localhost:${PORT}/api/documents`);
+  console.log(`✅ CORS enabled for: http://localhost:4200`);
 });
