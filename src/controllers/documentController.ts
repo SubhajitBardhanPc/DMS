@@ -129,13 +129,16 @@ export const uploadDocuments = async (req: Request, res: Response): Promise<void
       const pdfPath = path.join('uploads', pdfName);
       await fs.writeFile(pdfPath, pdfBuffer);
 
+      // const parsedDate = new Date(meta.UploadDate);
+      // const isValidDate = !isNaN(parsedDate.getTime());
+      
       const parsedDate = new Date(meta.UploadDate);
       const isValidDate = !isNaN(parsedDate.getTime());
-
+      const finalDate = isValidDate ? parsedDate : new Date();
       await Document.create({
         title: meta.Title,
         description: meta.Description,
-        upload_date: isValidDate ? parsedDate : null,
+        upload_date: finalDate,
         pdf_file: pdfName,
         tag1: meta.Tag1,
         tag2: meta.Tag2,
