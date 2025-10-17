@@ -8,13 +8,13 @@ import uploadMiddleware from '../middlewares/uploadMiddleware';
 
 const router = Router();
 
-// 📄 Fetch all documents
+//  Fetch all documents
 router.get('/documents', getAllDocuments);
 
-// 📄 Fetch document by ID
+//  Fetch document by ID
 router.get('/documents/:id', getDocumentById);
 
-// 📤 Upload ZIP (CSV + PDFs)
+//  Upload ZIP -> (CSV + PDFs)
 router.post('/documents/upload', uploadMiddleware, uploadDocuments);
 
 export default router;
